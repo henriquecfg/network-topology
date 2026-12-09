@@ -1,0 +1,50 @@
+projeto:
+  titulo: "Identificação de topologias em redes de distribuição ativas com perda regional de medições"
+  pergunta_pesquisa: >-
+    Para uma mesma quantidade de medidores indisponíveis, quanto a perda regional
+    altera o desempenho dos dois modelos (XGBoost e GNN), e como esse efeito varia
+    com a geração fotovoltaica?
+  hipotese: >-
+    A perda regional prejudica sobretudo as manobras cuja diferença de tensão se
+    concentra naquela região. Admite-se também que o XGBoost iguale ou supere a GNN.
+
+sistema_eletrico:
+  simulador: "pandapower"
+  caso_base: "case33bw"
+  num_barras: 33
+  num_barras_carga_monitoradas: 32
+  num_ramos_candidatos: 37
+  num_classes_topologia: 12
+  niveis_gd_fv_pct: [0, 20, 40]
+
+dados_e_particoes:
+  num_perfis_base: 240
+  treino_perfis: 144
+  validacao_perfis: 48
+  teste_perfis: 48
+
+perda_telemedicao:
+  medidores_ocultos:
+    controle: 0
+    alvo_20_pct: 6    # 18,75% de 32
+    alvo_40_pct: 13   # 40,625% de 32
+  padroes: ["controle", "dispersa", "regional"]
+  sorteios_por_perfil_teste: 5
+
+ruido:
+  tipo: "gaussiano_media_zero"
+  tensao_std_pu: 0.002
+  potencia_std_pct_escala_nominal: 1.0
+
+metricas:
+  principal: "f1_macro"
+  secundaria: "accuracy"
+  penalidade_regional_pp: "(F1_dispersa - F1_regional) * 100"
+  ic_bootstrap_pct: 95
+
+sementes:
+  perfis: 42
+  ruido: 100
+  mascaras: 2026
+  xgboost: 7
+  gnn: [11, 22, 33]
