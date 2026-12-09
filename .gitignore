@@ -1,0 +1,33 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache e arquivos compilados Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Dados gerados e arquivos pesados
+data/*.csv
+data/*.parquet
+data/*.pkl
+data/*.h5
+data/*.npz
+results/*.pt
+results/*.pth
+results/*.pkl
+
+# Metadados de sistema operacional / WSL
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# Guias de estudo e plano semanal (uso pessoal, fora do versionamento)
+Plano_semanal_*.docx
+Plano_semanal_*.md
+Guia_Semana_*.md
