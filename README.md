@@ -38,12 +38,18 @@ network-topology/
 │   └── experiment.yaml                      # Parâmetros do experimento, métricas e sementes fixas
 ├── docs/
 │   ├── protocolo_semana1.md                 # Protocolo experimental e revisão comparativa [1–4]
+│   ├── validacao_nominal_semana2.md         # Validação do caso-base, balanço energético e índices
 │   ├── unifilar_33barras_semana1.drawio     # Unifilares (3 abas: configs A/B, padrões de perda, base 33B)
 │   └── exemplo_tabela_xgboost_semana1.csv   # Exemplo no formato de entrada do XGBoost (128 features)
-├── src/                                     # Scripts de simulação (pandapower), máscaras e modelos
+├── src/
+│   ├── validate_nominal.py                  # Fluxo de potência nominal, balanço e validação radial (Sem. 2)
+│   └── plot_unifilar.py                     # Plotagem planar reutilizável do unifilar 33B (Sem. 2+)
 ├── notebooks/                               # Análises exploratórias e figuras
 ├── data/                                    # Bases simuladas localmente (não versionadas)
-├── results/                                 # Tabelas de métricas, curvas e figuras finais
+├── results/
+│   ├── nominal_balanco.csv                  # Tabela de balanço de potência do caso-base
+│   ├── nominal_barras.csv                   # Tensões e injeções líquidas por barra (artigo <-> pandapower)
+│   └── nominal_correspondencia_ramos.csv    # Correspondência dos 37 ramos e 5 chaves de interligação
 ├── requirements.txt                         # Versões congeladas do ambiente Python
 └── README.md
 ```
@@ -80,7 +86,7 @@ pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requiremen
 ## Andamento (12 semanas)
 
 - [x] **Semana 1:** Delimitação da pergunta, quadro comparativo `[1–4]`, diagrama unifilar de exemplo, estrutura Git e protocolo inicial.
-- [ ] **Semana 2:** Validação do alimentador nominal `case33bw` no `pandapower` e balanço de potência.
+- [x] **Semana 2:** Validação do alimentador nominal `case33bw` no `pandapower`, balanço de potência (`< 10⁻⁶ kW`), radialidade e unifilar.
 - [ ] **Semana 3:** Construção e validação do catálogo fechado de 12 topologias radiais.
 - [ ] **Semana 4:** Assinatura elétrica (`|ΔV| / σ_V`) e piloto inicial com XGBoost.
 - [ ] **Semana 5:** Geração da base elétrica pareada (perfis separados por origem em treino/validação/teste).

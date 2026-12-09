@@ -1,0 +1,6 @@
+Componente,P_valor,P_unidade,Q_valor,Q_unidade,Convencao_ou_nota
+Suprimento da subestação (ext_grid),3917.6771264561694,kW,2435.1409709733216,kvar,Positivo = entrega à rede
+Geração distribuída (sgen),0.0,kW,0.0,kvar,Positivo = injeção na rede
+Demanda total das cargas (load),3715.0,kW,2300.0,kvar,Positivo = consumo
+Perdas totais nos ramos (line),202.67712645595697,kW,135.14097097343446,kvar,Positivo = perda
+Resíduo absoluto |Supr + GD - Cargas - Perdas|,2.1236701286397874e-10,kW,1.127773430198431e-10,kvar,Tolerância < 1e-06
